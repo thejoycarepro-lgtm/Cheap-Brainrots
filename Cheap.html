@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Brainrots Online</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND ANIMÉ */
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(270deg, #ff00cc, #3333ff, #00ffcc);
+    background-size: 600% 600%;
+    animation: bgMove 10s ease infinite;
+    color: white;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* SECTIONS */
+.section {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+/* BOX */
+.box {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,255,204,0.6);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* TEXT */
+h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    animation: glitch 1.5s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px #ff00cc; }
+    50% { text-shadow: -2px -2px #00ffcc; }
+    100% { text-shadow: 2px 2px #ff00cc; }
+}
+
+/* BUTTON */
+button {
+    padding: 15px 35px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #00ffcc;
+    color: black;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 0 25px #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="section" id="home">
+    <div class="box">
+        <h1>Acheter des brainrots en lignes gratuitement</h1>
+        <button onclick="goStarter()">Get Started</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section hidden" id="starter">
+    <div class="box">
+        <h1>🧠 Starter Brainrots 🧠</h1>
+        <p style="font-size:1.2em;margin-bottom:25px;">
+            Félicitations, j'ai ton ip mtn (je rigole mdr)
+        </p>
+        <button onclick="goHome()">Retour</button>
+    </div>
+</div>
+
+<script>
+function goStarter() {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("starter").classList.remove("hidden");
+}
+
+function goHome() {
+    document.getElementById("starter").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
